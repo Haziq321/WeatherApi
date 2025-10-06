@@ -1,0 +1,61 @@
+﻿@model WeatherApp.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h1 class="mb-3">Weather Dashboard</h1>
+
+<div class="row g-2 align-items-end mb-3">
+    <div class="col-12 col-md-6">
+        <label class="form-label">Add City</label>
+        <input id="cityInput" class="form-control" placeholder="Example: Kuala Lumpur">
+    </div>
+    <div class="col-6 col-md-auto">
+        <button id="addCityBtn" class="btn btn-primary w-100">Add</button>
+    </div>
+    <div class="col-6 col-md-auto">
+        <button id="clearCitiesBtn" class="btn btn-outline-danger w-100">Empty</button>
+    </div>
+</div>
+
+<p class="text-muted">List city its already stored in your <code>localStorage</code> browser.</p>
+
+<div id="cardsContainer" class="row g-3"></div>
+
+@section Scripts {
+    <script>
+        const KEY = "weather.cities";
+        const cityInput = document.getElementById('cityInput');
+        const container = document.getElementById('cardsContainer');
+
+        const loadCities = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } }
+        const saveCities = (arr) => localStorage.setItem(KEY, JSON.stringify(arr));
+        const addCity = (name) => {
+            const n = (name||"").trim(); if(!n) return;
+            const list = loadCities(); if(!list.includes(n)) list.push(n);
+            saveCities(list); cityInput.value=""; render();
+        };
+        const removeCity = (name) => {
+            saveCities(loadCities().filter(c => c !== name));
+            render();
+        }
+        const clearCities = () => { saveCities([]); container.innerHTML = ""; };
+
+        document.getElementById('addCityBtn').addEventListener('click', () => addCity(cityInput.value));
+        document.getElementById('clearCitiesBtn').addEventListener('click', clearCities);
+        cityInput.addEventListener('keydown', (e) => { if(e.key==='Enter'){ addCity(cityInput.value); } });
+
+        async function render(){
+            const cities = loadCities();
+            if(cities.length===0){ container.innerHTML = "<p class='text-muted'>No cities yet. Please add atleast one city.</p>"; return; }
+            const res = await fetch('@Url.Action("CityCards", "Dashboard")', {
+                method:'POST', headers:{'Content-Type':'application/json'},
+                body: JSON.stringify(cities)
+            });
+            const html = await res.text();
+            container.innerHTML = html;
+
+        }
+        render();
+        setInterval(render, 60000); // auto refresh 60s
+    </script>
+}

@@ -1,0 +1,57 @@
+﻿@model WeatherApp.Models.CityWeatherViewModel
+@{
+    ViewData["Title"] = "City Details";
+}
+
+<h1>City Details</h1>
+
+<form class="row g-2 mb-3" method="get" asp-controller="Dashboard" asp-action="Details">
+    <div class="col-12 col-md-6">
+        <input name="q" class="form-control" placeholder="City name" value="@Model?.City" />
+    </div>
+    <div class="col-12 col-md-auto">
+        <button class="btn btn-primary">Seacrh</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(ViewBag.Error as string))
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+else if (Model?.Now is null)
+{
+    <p class="text-muted">Enter the city name and press “Search”.</p>
+}
+else
+{
+    <div class="card mb-3">
+        <div class="card-body d-flex gap-3">
+            <img alt="icon" width="64"
+                 src="@($"https://openweathermap.org/img/wn/{Model.Now.Icon}@2x.png")" />
+            <div>
+                <h3 class="mb-1">@Model.City, @Model.Country</h3>
+                <div class="h2">@Math.Round(Model.Now.TempC)&deg;C</div>
+                <div class="text-muted text-capitalize">@Model.Now.Description</div>
+                <div class="small text-muted">
+                    Feels @Math.Round(Model.Now.FeelsLikeC)&deg;C •
+                    Humidity @Model.Now.Humidity% •
+                    Wind @Math.Round(Model.Now.WindMs, 1) m/s
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h5>5 Day Forecast</h5>
+    <div class="d-flex gap-2 flex-wrap">
+        @foreach (var f in Model.Next5Days)
+        {
+            <div class="border rounded p-2 text-center" style="width:120px;">
+                <div class="small">@f.TimeUtc.ToLocalTime().ToString("ddd, dd MMM")</div>
+                <img alt="icon" width="50"
+                     src="@($"https://openweathermap.org/img/wn/{f.Icon}.png")" />
+                <div class="fw-semibold">@Math.Round(f.TempC)&deg;C</div>
+                <div class="small text-muted text-capitalize">@f.Description</div>
+            </div>
+        }
+    </div>
+}

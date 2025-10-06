@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+<div class="py-4">
+    <h1 class="mb-3">Welcome to Our WeatherApp</h1>
+    <p class="lead">Aplikasi ASP.NET Core MVC which displays current weather, 5-day forecast, and multi-city dashboard.</p>
+    <ol>
+        <li><strong>Secure API</strong>: key stored in <code>User Secrets</code>.</li>
+        <li><strong>Real-time</strong>: auto refresh within 60 sec.</li>
+        <li><strong>Multi-City</strong>: will be store in your <code>localStorage</code>.</li>
+        <li><strong>Error handling</strong>: massage for 401/404/network.</li>
+    </ol>
+    <a class="btn btn-primary" asp-controller="Dashboard" asp-action="Index">Open Dashboard</a>
+</div>

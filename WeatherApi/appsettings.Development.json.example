@@ -1,0 +1,7 @@
+{
+  "OpenWeather": {
+    "BaseUrl": "https://api.openweathermap.org/",
+    "Units": "metric",
+    "Lang": "eg"
+  }
+}

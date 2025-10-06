@@ -1,0 +1,73 @@
+## ===== .NET / Visual Studio =====
+# Build outputs
+bin/
+obj/
+out/
+
+# VS user-specific
+.vs/
+*.user
+*.suo
+
+# Logs / temp
+*.log
+*.tlog
+*.tmp 
+*.cache
+*.pid
+*.svclog
+
+# Publish profiles (optional)
+*.pubxml
+*.Publish.xml
+
+# Test results / coverage
+TestResult*/
+[TestRr]esult*/
+*.coverage
+*.coveragexml
+coverage/
+.trx
+
+## ===== OS / Tools =====
+# Windows / macOS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editor/IDE generic
+*.swp
+*.swo
+*.orig
+
+## ===== Frontend (if present) =====
+# NPM / Yarn / PNPM
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-lock.yaml
+
+# Bundled artifacts
+dist/
+build/
+
+# Client packages (if using LibMan)
+wwwroot/lib/
+
+## ===== App settings / secrets =====
+# NOTE:
+# - Keep real secrets in User Secrets or environment variables.
+# - You MAY keep non-secret appsettings tracked; if you don't want to, uncomment below.
+
+# Uncomment to ignore all appsettings (then provide an example file)
+# appsettings.json
+# appsettings.*.json
+
+# If you keep local-only overrides:
+appsettings.*.local.json
+
+# Do NOT store secrets.json here; VS stores User Secrets outside project
+secrets.json
